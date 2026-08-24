@@ -31,7 +31,7 @@ The `format` can be a `Preset` format or a string containing one or more unicode
 
 The optional `locale` string is a [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)-compatible locale code such as `en-US` or `fr`.
 
-An optional `timeZoneName` sets whether to show time zone name, either as `short` or `long`.
+An optional `timeZoneName` sets whether to show time zone name, either as `short` or `long`. For format strings with multiple tokens, the time zone name is added once, after the last token.
 
 ## Examples
 
@@ -146,11 +146,11 @@ format(date, 'h:mm', 'en-US', 'long')
 
 ## Browser support
 
-![Chrome 24+](https://badgen.net/badge/icon/24%2b?icon=chrome&label=chrome&color=green) ![IE 11](https://badgen.net/badge/icon/11%2b?icon=windows&label=ie&color=green) ![Edge 11](https://badgen.net/badge/icon/12%2b?icon=windows&label=edge&color=green) ![Safari 10+](https://badgen.net/badge/icon/10%2b?icon=apple&label=safari&color=green) ![Firefox 29+](https://badgen.net/badge/icon/29%2b?icon=firefox&label=firefox&color=green)
+![Chrome 57+](https://badgen.net/badge/icon/57%2b?icon=chrome&label=chrome&color=green) ![Edge 18+](https://badgen.net/badge/icon/18%2b?icon=windows&label=edge&color=green) ![Safari 11+](https://badgen.net/badge/icon/11%2b?icon=apple&label=safari&color=green) ![Firefox 52+](https://badgen.net/badge/icon/52%2b?icon=firefox&label=firefox&color=green)
 
-This utility uses the `toLocaleString` method to provide locale support. This means all locales are supported via the browser without the need for any extra locale configuration.
+This utility uses the `toLocaleString` and `Intl.DateTimeFormat.formatToParts` methods to provide locale support. This means all locales are supported via the browser without the need for any extra locale configuration.
 
-It is [widely supported](https://caniuse.com/?search=toLocaleString) across all modern and many not-so-modern browsers.
+Both are [widely supported](https://caniuse.com/?search=formatToParts) across modern browsers. Note that `formatToParts` is not available in Internet Explorer 11.
 
 To ensure better browser support, options such as `dateStyle` and `timeStyle` are avoided in favour of more specific options.
 
@@ -158,7 +158,9 @@ To ensure better browser support, options such as `dateStyle` and `timeStyle` ar
 
 As this utility makes use of `toLocaleString`, it is not able to support as many options as you might find in libraries such as [date-fns](http://date-fns.org), such as international support for `ordinals`.
 
-Be aware of potential clashing token letters. For example, if you use `s` in your format, it will be converted into seconds. This version does not yet include a method for excluding parts of format strings from being processed.
+Words containing token letters, such as `Meeting`, are left untouched. Only standalone tokens, or runs made up entirely of tokens (such as `yyyyMMdd`), are converted. A standalone token letter in your text, such as `a`, will still be converted, so avoid single reserved letters as literal text.
+
+A format string containing no tokens is returned unchanged.
 
 ## ISC License
 

@@ -55,8 +55,16 @@ describe('format', () => {
       expect(format(date)).toEqual('8/27/2021')
     })
 
-    it('should handle no tokens being found', () => {
-      expect(format(date, 'foo')).toEqual('No date format tokens found')
+    it('should return the string unchanged when no tokens are found', () => {
+      expect(format(date, 'foo')).toEqual('foo')
+    })
+
+    it('should leave literal words containing token letters untouched', () => {
+      expect(format(date, 'Meeting at h:mm a', 'en-US')).toEqual('Meeting at 12:34 PM')
+    })
+
+    it('should not treat underscores or dots as wildcards in tokens', () => {
+      expect(format(date, 'h:mm:ss_SSS', 'en-US')).toEqual('12:34:56 PM_000')
     })
 
     it('should format with a single token', () => {
@@ -118,17 +126,22 @@ describe('format', () => {
 
     it('should format hours with 2 digits by locale', () => {
       const token = 'HH'
-      expect(format(new Date('2021-08-27T08:34:06'), token, 'ar')).toEqual('٠٨')
+      expect(format(new Date('2021-08-27T08:34:06'), token, 'ar-EG')).toEqual('٠٨')
     })
 
-    it('should format seconds with 2 digits by locale', () => {
+    it('should format minutes with 2 digits by locale', () => {
       const token = 'mm'
-      expect(format(new Date('2021-08-27T08:04:06'), token, 'ar')).toEqual('٠٤')
+      expect(format(new Date('2021-08-27T08:04:06'), token, 'ar-EG')).toEqual('٠٤')
     })
 
     it('should format seconds with 2 digits by locale', () => {
       const token = 'ss'
-      expect(format(new Date('2021-08-27T08:04:06'), token, 'ar')).toEqual('٠٦')
+      expect(format(new Date('2021-08-27T08:04:06'), token, 'ar-EG')).toEqual('٠٦')
+    })
+
+    it('should format hours as 00 at midnight', () => {
+      expect(format(new Date('2021-08-27T00:30:00'), 'H', 'en-US')).toEqual('00')
+      expect(format(new Date('2021-08-27T00:30:00'), 'HH', 'en-US')).toEqual('00')
     })
   })
 
@@ -144,9 +157,14 @@ describe('format', () => {
       expect(format(date, token, 'ar')).toEqual('م')
     })
 
-    it('should format am/pm by cn locale', () => {
+    it('should format am/pm by unknown locale', () => {
       const token = 'a'
-      expect(format(date, token, 'cn')).toEqual('p.m.')
+      expect(format(date, token, 'cn')).toEqual('PM')
+    })
+
+    it('should format am/pm by fa locale', () => {
+      const token = 'a'
+      expect(format(date, token, 'fa')).toEqual('بعدازظهر')
     })
 
     it('should format am/pm by af locale', () => {
@@ -179,6 +197,10 @@ describe('format', () => {
     it('displays a long time zone', () => {
       expect(format(date, 'h:mm:ss', 'en-US', 'long')).toEqual('12:34:56 PM Coordinated Universal Time')
       expect(format(date, 'EEE', 'en-US', 'long')).toEqual('Fri, Coordinated Universal Time')
+    })
+
+    it('displays the time zone once for multi-token strings', () => {
+      expect(format(date, 'd MMM h:mm', 'en-US', 'short')).toEqual('27 Aug 12:34 PM UTC')
     })
   })
 
