@@ -146,7 +146,7 @@ format(date, 'h:mm', 'en-US', 'long')
 
 ## Browser support
 
-![Chrome 24+](https://badgen.net/badge/icon/24%2b?icon=chrome&label=chrome&color=green) ![IE 11](https://badgen.net/badge/icon/11%2b?icon=windows&label=ie&color=green) ![Edge 11](https://badgen.net/badge/icon/12%2b?icon=windows&label=edge&color=green) ![Safari 10+](https://badgen.net/badge/icon/10%2b?icon=apple&label=safari&color=green) ![Firefox 29+](https://badgen.net/badge/icon/29%2b?icon=firefox&label=firefox&color=green)
+![Chrome 57+](https://badgen.net/badge/icon/57%2b?icon=chrome&label=chrome&color=green) ![Edge 18+](https://badgen.net/badge/icon/18%2b?icon=windows&label=edge&color=green) ![Safari 11+](https://badgen.net/badge/icon/11%2b?icon=apple&label=safari&color=green) ![Firefox 52+](https://badgen.net/badge/icon/52%2b?icon=firefox&label=firefox&color=green)
 
 This utility uses the `toLocaleString` and `Intl.DateTimeFormat.formatToParts` methods to provide locale support. This means all locales are supported via the browser without the need for any extra locale configuration.
 
