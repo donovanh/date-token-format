@@ -35,8 +35,11 @@ export const tokens: Tokens = {
   SS: { fractionalSecondDigits: 2 },
   // @ts-ignore
   S: { fractionalSecondDigits: 1 },
-  HH: { hour: '2-digit', hour12: false },
-  H: { hour: 'numeric', hour12: false },
+  // hourCycle h23 keeps midnight as 00 (hour12: false resolves to h24, giving 24)
+  // @ts-ignore
+  HH: { hour: '2-digit', hourCycle: 'h23' },
+  // @ts-ignore
+  H: { hour: '2-digit', hourCycle: 'h23' },
   h: { hour: 'numeric', hour12: true },
   mm: {},
   m: { minute: 'numeric' },
